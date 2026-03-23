@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>ЛР5 — Надійність та збитки</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Порівняння надійності та збитки від перерв (Варіант 3)</h1>
+        </header>
+
+        <div class="grid-two">
+            <!-- Задача 1: Надійність -->
+            <div class="card">
+                <h2>1. Порівняння надійності одноколової та двоколової систем</h2>
+                <form method="POST">
+                    <input type="hidden" name="task" value="reliability">
+                    <label>Елементи (через пробіл):<br>
+                    <input type="text" name="elements" value="ПЛ-110 кВ Т-110 кВ" style="width:100%" required></label>
+                    <label>n (кількість елементів/споживачів): <input type="number" step="0.01" name="n" value="6" required></label>
+                    <button type="submit">Розрахувати надійність</button>
+                </form>
+                {{if eq .Task "reliability"}}
+                <ul class="result-list">
+                    <li>Частота відмов: <strong>{{printf "%.5f" .OmegaSum}} рік⁻¹</strong></li>
+                    <li>Середня тривалість відновлення: <strong>{{printf "%.2f" .Trec}} год</strong></li>
+                    <li>Коеф. аварійного простою: <strong>{{printf "%.5f" .KAP}}</strong></li>
+                    <li>Коеф. планового простою: <strong>{{printf "%.5f" .KPP}}</strong></li>
+                    <li>Частота відмов двоколової: <strong>{{printf "%.5f" .OmegaDK}} рік⁻¹</strong></li>
+                    <li>З секційним вимикачем: <strong>{{printf "%.5f" .OmegaDKS}} рік⁻¹</strong></li>
+                </ul>
+                {{end}}
+            </div>
+
+            <!-- Задача 2: Збитки -->
+            <div class="card">
+                <h2>2. Розрахунок збитків від перерв (однотрансформаторна ГТП)</h2>
+                <form method="POST">
+                    <input type="hidden" name="task" value="losses">
+                    <label>ω (рік⁻¹) <input type="number" step="0.001" name="omega" value="0.295" required></label>
+                    <label>tb (год) <input type="number" step="0.01" name="tb" value="10.7" required></label>
+                    <label>Pm (кВт) <input type="number" step="0.01" name="Pm" value="1000" required></label>
+                    <label>Tm (год/рік) <input type="number" step="0.01" name="Tm" value="8760" required></label>
+                    <label>kp <input type="number" step="0.01" name="kp" value="1.2" required></label>
+                    <label>zперА (грн/кВт·год) <input type="number" step="0.01" name="zPerA" value="5" required></label>
+                    <label>zперП (грн/кВт·год) <input type="number" step="0.01" name="zPerP" value="2" required></label>
+                    <button type="submit">Розрахувати збитки</button>
+                </form>
+                {{if eq .Task "losses"}}
+                <ul class="result-list">
+                    <li>Аварійне недовідпущення: <strong>{{printf "%.2f" .MWA}} кВт·год</strong></li>
+                    <li>Планове недовідпущення: <strong>{{printf "%.2f" .MWP}} кВт·год</strong></li>
+                    <li><strong>Загальні збитки: {{printf "%.2f" .M}} грн</strong></li>
+                </ul>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
